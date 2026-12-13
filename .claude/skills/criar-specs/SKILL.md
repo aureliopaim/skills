@@ -1,9 +1,9 @@
 ---
-name: planejar-specs
+name: criar-specs
 description: "Planeja uma funcionalidade ou refatoração em qualquer projeto como specs de implementação numeradas no estilo Spec-Driven Development: README da feature (o quê e por quê, requisitos, ordem e status de execução), fatias NN-*.md (plano técnico, tarefas e critérios de aceite) e um PROMPT.md único para executar cada spec numa sessão nova trocando só o número. Use para criar ou revisar specs, especificar uma feature, transformar um plano em specs, fazer SDD ou gerar o prompt de execução. Não use para implementar código; a execução de uma spec existente segue o PROMPT.md do próprio pacote."
 ---
 
-# Planejar specs (SDD)
+# Criar specs (SDD)
 
 Gera a especificação de uma feature para ser implementada depois, uma fatia por sessão. **Esta skill não implementa código**, não aplica migrações e não faz commit, push ou publicação, salvo pedido explícito do usuário.
 
@@ -23,14 +23,14 @@ Entrada: o slug da feature (`exportacao-pedidos`) ou o caminho de um plano/pedid
 
 Arquivos de apoio desta skill (caminhos relativos a esta pasta):
 
-- `assets/README.md`, `assets/spec-NN.md` e `assets/PROMPT.md`: modelos a preencher.
+- `templates/README.md`, `templates/spec-NN.md` e `templates/PROMPT.md`: modelos a preencher.
 - `references/boas-praticas.md`: princípios de Spec Kit e Anthropic. Leia antes da fase 4 se não estiver seguro do formato.
 - `references/projeto.md`: constituição do projeto (invariantes, áreas e comandos de validação). Na instalação global é um modelo; ao copiar a skill para um projeto, preencha-o.
 
-**Ferramentas no Codex:**
+**Ferramentas no Claude Code:**
 
-- Perguntas: se houver ferramenta de perguntas estruturadas na sessão (ex.: `request_user_input` no modo Plan), use-a. Senão, faça perguntas numeradas no chat, cada uma com as opções e a recomendada primeiro, e espere a resposta antes de seguir.
-- Varredura ampla: subagentes do Codex, se estiverem habilitados; senão, na própria sessão.
+- Perguntas: use `AskUserQuestion`, com a opção recomendada primeiro, e espere a resposta antes de seguir.
+- Varredura ampla: delegue a subagentes `Explore`; o raciocínio e a escrita das specs ficam na sessão principal.
 
 ## Fluxo
 
@@ -66,7 +66,7 @@ Liste o que o plano não decide e que muda o desenho: escopo, contrato, modelo d
 
 ### 4. Especificar (README da feature)
 
-Crie `<pasta>/README.md` a partir de `assets/README.md`. Esta parte responde **o quê e por quê**, sem detalhe de implementação:
+Crie `<pasta>/README.md` a partir de `templates/README.md`. Esta parte responde **o quê e por quê**, sem detalhe de implementação:
 
 - Problema e objetivo, com o fluxo atual e o novo em diagrama de texto curto.
 - Fora de escopo explícito.
@@ -80,7 +80,7 @@ Crie `<pasta>/README.md` a partir de `assets/README.md`. Esta parte responde **o
 
 ### 5. Planejar e fatiar
 
-Crie `NN-<slug>.md` a partir de `assets/spec-NN.md`.
+Crie `NN-<slug>.md` a partir de `templates/spec-NN.md`.
 
 Regras de fatiamento:
 
@@ -112,7 +112,7 @@ Antes de entregar, confira e corrija:
 
 ### 7. Prompt de execução
 
-Crie `<pasta>/PROMPT.md` copiando `assets/PROMPT.md` e substituindo apenas os campos `{{…}}`:
+Crie `<pasta>/PROMPT.md` copiando `templates/PROMPT.md` e substituindo apenas os campos `{{…}}`:
 
 - `{{PASTA}}`: o caminho da pasta da feature a partir da raiz (ex.: `spec/exportacao-pedidos`).
 - `{{GUIAS}}`: os guias do projeto que a execução deve ler (ex.: `AGENTS.md`, `CLAUDE.md`, `api/AGENTS.md`).

@@ -27,11 +27,11 @@ Todo o resto deve ser idêntico. Os modelos, incluindo o `PROMPT.md`, e os arqui
 - Frontmatter com `name` e `description`. O `name` é igual ao da pasta, em minúsculas com hífens. A `description` diz o que a skill faz e quando usá-la, com até 1024 caracteres e sem `<` ou `>`.
 - `agents/openai.yaml`: textos entre aspas, `short_description` com 25 a 64 caracteres e `default_prompt` citando `$nome-da-skill`.
 - Arquivos de apoio são citados no `SKILL.md` por caminho relativo à pasta da skill.
-- Não crie `README.md` ou changelog dentro da pasta de uma skill. O `README.md` em `planejar-specs` é um modelo gerado pela skill, não documentação.
+- Não crie `README.md` ou changelog dentro da pasta de uma skill. O `README.md` em `criar-specs` é um modelo gerado pela skill, não documentação.
 
 ## Cuidados
 
-- Uma skill pode citar outra pelo nome: o `PROMPT.md` da `planejar-specs` usa a `commit`. Ao renomear uma skill, procure o nome antigo no repositório inteiro.
+- Uma skill pode citar outra pelo nome: o `PROMPT.md` da `criar-specs` usa a `commit`. Ao renomear uma skill, procure o nome antigo no repositório inteiro.
 - Ao incluir, remover ou renomear uma skill, atualize o `README.md` da raiz.
 
 ## Validação
@@ -43,15 +43,15 @@ diff .claude/skills/commit/SKILL.md .agents/skills/commit/SKILL.md
 ```
 
 ```bash
-diff -r .claude/skills/planejar-specs/templates .agents/skills/planejar-specs/assets
+diff -r .claude/skills/criar-specs/templates .agents/skills/criar-specs/assets
 ```
 
 ```bash
-diff -r .claude/skills/planejar-specs/references .agents/skills/planejar-specs/references
+diff -r .claude/skills/criar-specs/references .agents/skills/criar-specs/references
 ```
 
 ```bash
-diff .claude/skills/planejar-specs/SKILL.md .agents/skills/planejar-specs/SKILL.md
+diff .claude/skills/criar-specs/SKILL.md .agents/skills/criar-specs/SKILL.md
 ```
 
 Se o Codex estiver instalado, valide cada pasta de skill com o validador dele (precisa de PyYAML):

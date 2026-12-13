@@ -1,4 +1,0 @@
-interface:
-  display_name: "Planejar specs"
-  short_description: "Planeja features em specs numeradas (SDD) e prompt único"
-  default_prompt: "Use $planejar-specs para transformar o plano desta feature em specs numeradas com README e PROMPT.md."

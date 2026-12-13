@@ -7,7 +7,7 @@ Skills de uso geral para agentes de código, em duas versões: uma para o Claude
 | Skill | O que faz | Claude Code | Codex / Antigravity |
 | --- | --- | --- | --- |
 | `commit` | Analisa as alterações do Git, gera mensagens semânticas (Conventional Commits) e, quando autorizada, faz o commit. Push só com pedido explícito. | [SKILL.md](.claude/skills/commit/SKILL.md) | [SKILL.md](.agents/skills/commit/SKILL.md) |
-| `planejar-specs` | Planeja uma funcionalidade ou refatoração como specs numeradas (Spec-Driven Development), com um prompt único para executar cada uma numa sessão nova. Não implementa código. | [SKILL.md](.claude/skills/planejar-specs/SKILL.md) | [SKILL.md](.agents/skills/planejar-specs/SKILL.md) |
+| `criar-specs` | Planeja uma funcionalidade ou refatoração como specs numeradas (Spec-Driven Development), com um prompt único para executar cada uma numa sessão nova. Não implementa código. | [SKILL.md](.claude/skills/criar-specs/SKILL.md) | [SKILL.md](.agents/skills/criar-specs/SKILL.md) |
 
 ## Estrutura
 
@@ -25,31 +25,31 @@ Rode os comandos na raiz deste repositório. Eles sobrescrevem arquivos de mesmo
 Claude Code:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R .claude/skills/commit .claude/skills/planejar-specs ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R .claude/skills/commit .claude/skills/criar-specs ~/.claude/skills/
 ```
 
 Codex:
 
 ```bash
-mkdir -p ~/.agents/skills && cp -R .agents/skills/commit .agents/skills/planejar-specs ~/.agents/skills/
+mkdir -p ~/.agents/skills && cp -R .agents/skills/commit .agents/skills/criar-specs ~/.agents/skills/
 ```
 
 ### Para um projeto específico
 
 Copie as pastas para `.claude/skills/` ou `.agents/skills/` na raiz do projeto e versione junto com o código.
 
-Na `planejar-specs` de um projeto, preencha o `references/projeto.md` com as regras e os comandos de validação dele e apague a nota **Modelo**. Sem isso, a skill descobre essas informações no repositório a cada uso.
+Na `criar-specs` de um projeto, preencha o `references/projeto.md` com as regras e os comandos de validação dele e apague a nota **Modelo**. Sem isso, a skill descobre essas informações no repositório a cada uso.
 
 ## Uso
 
 | Agente | Chamada explícita |
 | --- | --- |
-| Claude Code | `/commit`, `/planejar-specs` |
-| Codex | `$commit`, `$planejar-specs` |
+| Claude Code | `/commit`, `/criar-specs` |
+| Codex | `$commit`, `$criar-specs` |
 
 As skills também são acionadas pelo pedido em linguagem natural, por exemplo "faz o commit" ou "cria as specs dessa feature".
 
-### Fluxo da `planejar-specs`
+### Fluxo da `criar-specs`
 
 1. Peça o planejamento de uma feature, a partir de um pedido ou de um arquivo de plano.
 2. A skill explora o código, faz as perguntas necessárias e gera a pasta da feature com um `README.md`, as specs `NN-*.md` e um `PROMPT.md`.
