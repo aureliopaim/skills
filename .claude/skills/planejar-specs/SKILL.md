@@ -27,10 +27,10 @@ Arquivos de apoio desta skill (caminhos relativos a esta pasta):
 - `references/boas-praticas.md`: princípios de Spec Kit e Anthropic. Leia antes da fase 4 se não estiver seguro do formato.
 - `references/projeto.md`: constituição do projeto (invariantes, áreas e comandos de validação). Na instalação global é um modelo; ao copiar a skill para um projeto, preencha-o.
 
-**Ferramentas no Codex:**
+**Ferramentas no Claude Code:**
 
-- Perguntas: se houver ferramenta de perguntas estruturadas na sessão (ex.: `request_user_input` no modo Plan), use-a. Senão, faça perguntas numeradas no chat, cada uma com as opções e a recomendada primeiro, e espere a resposta antes de seguir.
-- Varredura ampla: subagentes do Codex, se estiverem habilitados; senão, na própria sessão.
+- Perguntas: use `AskUserQuestion`, com a opção recomendada primeiro, e espere a resposta antes de seguir.
+- Varredura ampla: delegue a subagentes `Explore`; o raciocínio e a escrita das specs ficam na sessão principal.
 
 ## Fluxo
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit"
+  short_description: "Gera e executa commits semânticos e atômicos"
+  default_prompt: "Use $commit para analisar as alterações e commitar no padrão semântico."
