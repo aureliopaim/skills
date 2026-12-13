@@ -70,6 +70,8 @@ Gere a mensagem no padrão semântico a partir do diff desta spec, por exemplo `
 - **Claude Code, Codex ou Antigravity:** use a skill `commit`, se estiver disponível, para gerar o commit.
 - Sem essa skill, siga Conventional Commits: `tipo(escopo): descrição` em português, no imperativo, com até 72 caracteres. Tipos: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`. O escopo é a área ou o módulo alterado.
 
+A mensagem não leva `Co-Authored-By`, `Generated with` nem outra atribuição a agente de código ou modelo de IA, mesmo que a configuração padrão do agente peça. Esta regra vale sobre a da skill `commit`.
+
 Faça o commit, sem push.
 
 ## 9. Resposta final
