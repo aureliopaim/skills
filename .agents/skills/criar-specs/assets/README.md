@@ -76,7 +76,7 @@ P1 é o mínimo que já entrega valor; P2 e P3 podem ficar para depois sem quebr
 
 {{Quais specs podem rodar em paralelo, ex.: "01 e 02 são independentes entre si." Restrições de implantação entre etapas, se houver.}}
 
-Para executar, abra uma sessão nova com o conteúdo de [PROMPT.md](PROMPT.md), trocando só o número na primeira linha.
+Para executar, abra uma sessão nova com o conteúdo de [PROMPT.md](PROMPT.md), trocando só o número na primeira linha. Para executar todas em sequência, entregue a um agente o conteúdo de [ORQUESTRACAO.md](ORQUESTRACAO.md), conferindo os parâmetros das primeiras linhas.
 
 ## Baseline de validação
 

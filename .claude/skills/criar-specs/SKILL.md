@@ -1,6 +1,6 @@
 ---
 name: criar-specs
-description: "Planeja uma funcionalidade ou refatoração em qualquer projeto como specs de implementação numeradas no estilo Spec-Driven Development: README da feature (o quê e por quê, requisitos, ordem e status de execução), fatias NN-*.md (plano técnico, tarefas e critérios de aceite) e um PROMPT.md único para executar cada spec numa sessão nova trocando só o número. Use para criar ou revisar specs, especificar uma feature, transformar um plano em specs, fazer SDD ou gerar o prompt de execução. Não use para implementar código; a execução de uma spec existente segue o PROMPT.md do próprio pacote."
+description: "Planeja uma funcionalidade ou refatoração em qualquer projeto como specs de implementação numeradas no estilo Spec-Driven Development: README da feature (o quê e por quê, requisitos, ordem e status de execução), fatias NN-*.md (plano técnico, tarefas e critérios de aceite) um PROMPT.md único para executar cada spec numa sessão nova trocando só o número e um ORQUESTRACAO.md para um agente executar todas em sequência. Use para criar ou revisar specs, especificar uma feature, transformar um plano em specs, fazer SDD ou gerar o prompt de execução ou de orquestração. Não use para implementar código; a execução de uma spec existente segue o PROMPT.md do próprio pacote."
 ---
 
 # Criar specs (SDD)
@@ -16,14 +16,15 @@ Entrada: o slug da feature (`exportacao-pedidos`) ou o caminho de um plano/pedid
 ├── 01-<slug>.md      # fatias de implementação, na ordem de execução
 ├── 02-<slug>.md
 ├── ...
-└── PROMPT.md         # prompt de execução único; o usuário só troca "SPEC = NN"
+├── PROMPT.md         # prompt de execução único; o usuário só troca "SPEC = NN"
+└── ORQUESTRACAO.md   # prompt para um agente executar todas as specs, uma sessão por spec
 ```
 
 `<dir-specs>` segue a convenção que o projeto já tiver (`spec/`, `specs/`, `docs/specs/`…); sem convenção, use `spec/`. Em repositórios com sistemas independentes que mantêm specs próprias, use a pasta do sistema responsável. Nomes de pasta e de arquivo em minúsculas, separados por hífen, com dois dígitos nas fatias.
 
 Arquivos de apoio desta skill (caminhos relativos a esta pasta):
 
-- `templates/README.md`, `templates/spec-NN.md` e `templates/PROMPT.md`: modelos a preencher.
+- `templates/README.md`, `templates/spec-NN.md`, `templates/PROMPT.md` e `templates/ORQUESTRACAO.md`: modelos a preencher.
 - `references/boas-praticas.md`: princípios de Spec Kit e Anthropic. Leia antes da fase 4 se não estiver seguro do formato.
 - `references/projeto.md`: constituição do projeto (invariantes, áreas e comandos de validação). Na instalação global é um modelo; ao copiar a skill para um projeto, preencha-o.
 
@@ -48,7 +49,7 @@ Esses são os princípios que nenhuma spec pode violar. Se a feature exigir queb
 
 ### 2. Explorar
 
-1. Leia o plano ou pedido inteiro. Se `<pasta>` já tiver specs, pare e pergunte se é para revisar ou recomeçar.
+1. Leia o plano ou pedido inteiro. Se `<pasta>` já tiver specs, pare e pergunte se é para revisar ou recomeçar; se o pedido for só o prompt de orquestração, gere apenas o `ORQUESTRACAO.md` (fase 7) sem alterar o resto.
 2. Leia o código real que a feature vai tocar: pontos de entrada, contratos entre componentes, tabelas, testes e o arquivo vizinho que servirá de padrão. Para varreduras amplas, delegue a exploração.
 3. Anote caminhos reais (`arquivo:linha`), nomes de classes, funções, rotas, colunas e variáveis. Tudo que a spec citar e ainda não existir será marcado **(novo)**.
 4. Separe fatos comprovados no código, decisões do usuário e hipóteses. Hipótese que muda o desenho vira pergunta na fase 3; as demais vão para "Riscos e pontos de atenção".
@@ -110,7 +111,7 @@ Antes de entregar, confira e corrija:
 - [ ] Todo critério de aceite tem como ser verificado, e todo comando de validação existe no projeto.
 - [ ] As invariantes da fase 1 foram respeitadas.
 
-### 7. Prompt de execução
+### 7. Prompts de execução e orquestração
 
 Crie `<pasta>/PROMPT.md` copiando `templates/PROMPT.md` e substituindo apenas os campos `{{…}}`:
 
@@ -122,6 +123,16 @@ Crie `<pasta>/PROMPT.md` copiando `templates/PROMPT.md` e substituindo apenas os
 
 Mantenha `SPEC = 01` na primeira linha. O resto do texto é igual para todas as features: ele serve tanto ao Codex quanto ao Claude Code.
 
+Depois crie `<pasta>/ORQUESTRACAO.md` copiando `templates/ORQUESTRACAO.md` e substituindo apenas os campos `{{…}}`. Use o que o usuário informou; não pergunte só para preenchê-los.
+
+- `{{PASTA}}`: o mesmo do `PROMPT.md`.
+- `{{EXECUTOR}}`: a CLI que vai executar as specs (ex.: `agy`, `claude`, `codex`); sem indicação, `atual`.
+- `{{MODELO}}`: o modelo pedido; sem indicação, `padrão`.
+- `{{RACIOCINIO}}`: o nível das specs; sem indicação, `high`.
+- `{{RACIOCINIO_ULTIMA}}`: o nível da última spec; sem indicação, `xhigh`.
+
+O texto não lista as specs nem a quantidade: o orquestrador as descobre ao rodar, então o arquivo continua válido se as specs mudarem.
+
 ### 8. Entrega
 
-Responda com: arquivos criados, tabela de ordem com as specs paralelizáveis, decisões tomadas sem perguntar e o que ficou em aberto. Diga que a execução começa abrindo uma sessão nova com o conteúdo de `<pasta>/PROMPT.md`.
+Responda com: arquivos criados, tabela de ordem com as specs paralelizáveis, decisões tomadas sem perguntar e o que ficou em aberto. Diga que há duas formas de executar: uma spec por vez, abrindo uma sessão nova com o conteúdo de `<pasta>/PROMPT.md`, ou todas em sequência, entregando `<pasta>/ORQUESTRACAO.md` a um agente, com os parâmetros das primeiras linhas conferidos.
