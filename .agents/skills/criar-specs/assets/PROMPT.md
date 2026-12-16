@@ -4,17 +4,21 @@ Implemente a spec número SPEC da feature `{{PASTA}}/`. O arquivo da spec é o �
 
 ## 1. Pré-requisitos
 
-1. Leia `{{PASTA}}/README.md` inteiro, com atenção a "Decisões fechadas", "Contratos entre componentes", "Ordem de execução" (coluna "Depende de"), "Baseline de validação" e "Status de execução".
-2. Se alguma dependência da spec SPEC não estiver "concluída" ou "concluída com pendências", PARE e diga qual falta. Não implemente nada.
-3. Leia as notas de passagem das dependências. Elas valem mais que o texto original das specs anteriores quando houver divergência.
-4. Leia a spec SPEC e os guias do projeto: {{GUIAS}}. Leia as specs das dependências só para entender interfaces, não para reimplementá-las.
-5. Se a spec tiver `[PRECISA ESCLARECER: …]`, PARE e me faça a pergunta.
-6. Rode `git status` e `git diff --stat`. Alterações já presentes na árvore devem ser preservadas.
+1. Rode `git status` e `git diff --stat`. Se `{{PASTA}}/README.md` tiver alterações não commitadas, o status que vale é o do último commit (`git show HEAD:{{PASTA}}/README.md`):
+   - se a linha alterada for a da spec SPEC, uma execução anterior desta spec não terminou. As alterações da árvore nos arquivos que a spec cita ou cria são trabalho dela: retome a partir delas, conferindo-as contra a spec, e inclua-as no commit;
+   - se for a linha de outra spec, PARE e diga qual.
+
+   As demais alterações já presentes na árvore devem ser preservadas.
+2. Leia `{{PASTA}}/README.md` inteiro, com atenção a "Decisões fechadas", "Contratos entre componentes", "Ordem de execução" (coluna "Depende de"), "Baseline de validação" e "Status de execução".
+3. Se alguma dependência da spec SPEC não estiver "concluída" ou "concluída com pendências", ou se uma nota de passagem trouxer "Para a SPEC: bloqueia", PARE e diga o que falta. Não implemente nada.
+4. Leia as notas de passagem das dependências. Elas valem mais que o texto das specs anteriores nos detalhes de implementação: nomes, caminhos e assinaturas criados de fato. Não valem mais que "Decisões fechadas", "Contratos entre componentes" e os requisitos (FR/NFR) do README; se uma nota contradisser algum deles, PARE e me mostre a divergência.
+5. Leia a spec SPEC e os guias do projeto: {{GUIAS}}. Leia as specs das dependências só para entender interfaces, não para reimplementá-las.
+6. Se a spec tiver `[PRECISA ESCLARECER: …]`, PARE e me faça a pergunta.
 
 ## 2. Explorar e planejar
 
 1. Abra os arquivos reais que a spec cita (seção "Contexto no código") e confirme nomes, assinaturas, colunas e rotas antes de escrever código.
-2. Se a spec divergir do código, siga o código, cumpra a intenção da spec e registre a divergência.
+2. Se a spec divergir do código, siga o código, cumpra a intenção da spec e registre a divergência. Se cumprir a spec exigir mudar uma decisão fechada, um contrato ou um requisito do README, PARE e me pergunte antes de seguir.
 3. Antes de editar, escreva em poucas linhas o plano de execução seguindo as tarefas `T01…` da spec, indicando o que você faz e o que vai delegar.
 
 ## 3. Divisão de modelos
@@ -55,15 +59,18 @@ Compare as falhas com o "Baseline de validação" do README: falha que já exist
 
 Atualize a linha da spec SPEC na tabela "Status de execução" de `{{PASTA}}/README.md`:
 
-- Status: "concluída" ou "concluída com pendências".
+- Status, um destes:
+  - "concluída": a validação da seção 6 passou e todos os critérios de aceite foram verificados.
+  - "concluída com pendências": a validação passou e nenhum critério de aceite falhou; faltam só critérios que não puderam ser verificados nesta sessão, com o motivo, ou itens que pertencem a outra spec.
+  - "bloqueada": a validação falhou, algum critério de aceite falhou ou falta uma decisão minha. Não há commit (seção 8); o trabalho fica na árvore, e uma nova execução desta spec o retoma.
 - Data de hoje.
-- Notas de passagem curtas e objetivas: arquivos, classes, funções, rotas e colunas criados com os nomes exatos; decisões que a spec deixava em aberto; divergências entre spec e código; critérios de aceite não verificados, com o motivo; pendências; e "Para a NN: …" com o que cada spec seguinte precisa saber.
+- Notas de passagem curtas e objetivas: arquivos, classes, funções, rotas e colunas criados com os nomes exatos; decisões que a spec deixava em aberto; divergências entre spec e código; critérios de aceite não verificados, com o motivo; pendências; e "Para a NN: …" com o que cada spec seguinte precisa saber. Se uma pendência impedir uma spec seguinte, escreva "Para a NN: bloqueia, …".
 
 Se o baseline do README estava "não medido", registre nas notas o que você observou. Não altere o texto das outras specs. Se algo nelas ficou errado por causa desta implementação, registre nas notas.
 
 ## 8. Commit
 
-Só faça o commit se a validação da seção 6 passou (falhas preexistentes do baseline não bloqueiam). Inclua as alterações desta spec e a atualização do `{{PASTA}}/README.md`; não inclua alterações que já estavam na árvore antes de começar. Adicione os arquivos pelo nome, nunca com `git add -A` ou `git add .`.
+Só faça o commit se a validação da seção 6 passou (falhas preexistentes do baseline não bloqueiam) e o status não é "bloqueada". Inclua as alterações desta spec e a atualização do `{{PASTA}}/README.md` no mesmo commit, nunca em commits separados: o status só vale quando está commitado junto com o código. Não inclua alterações que já estavam na árvore antes de começar, salvo o trabalho retomado de uma execução anterior desta spec (seção 1). Adicione os arquivos pelo nome, nunca com `git add -A` ou `git add .`.
 
 Gere a mensagem no padrão semântico a partir do diff desta spec, por exemplo `feat(api): adiciona filtro de pedidos por cliente`.
 
@@ -79,4 +86,4 @@ Faça o commit, sem push.
 Liste:
 
 1. O que foi implementado, por tarefa (`T01…`).
-2. Título e descrição do commit. Se o commit não foi feito (validação não passou, dependência faltando, `[PRECISA ESCLARECER]` na spec), diga o motivo em uma frase.
+2. Título e descrição do commit. Se o commit não foi feito (validação ou critério de aceite falhando, dependência faltando ou bloqueada, `[PRECISA ESCLARECER]` na spec, decisão pendente), diga o motivo em uma frase.

@@ -84,7 +84,16 @@ Para executar, abra uma sessão nova com o conteúdo de [PROMPT.md](PROMPT.md), 
 
 ## Status de execução
 
-Cada spec é executada em uma sessão nova. Ao terminar, a sessão atualiza a linha da spec e registra, em "Notas de passagem", o que a próxima precisa saber: nomes exatos criados, decisões que a spec deixava em aberto, divergências entre spec e código e pendências. As notas valem mais que o texto original das specs quando houver divergência.
+Cada spec é executada em uma sessão nova. Ao terminar, a sessão atualiza a linha da spec, no mesmo commit do código, e registra, em "Notas de passagem", o que a próxima precisa saber: nomes exatos criados, decisões que a spec deixava em aberto, divergências entre spec e código e pendências. Uma pendência que impede uma spec seguinte aparece como "Para a NN: bloqueia, …".
+
+As notas valem mais que o texto das specs nos detalhes de implementação (nomes, caminhos, assinaturas). Elas não alteram "Decisões fechadas", "Contratos entre componentes" nem os requisitos: esses só mudam por decisão do usuário.
+
+Status possíveis:
+
+- `pendente`: ainda não executada.
+- `concluída`: validação passou e todos os critérios de aceite foram verificados.
+- `concluída com pendências`: validação passou e nenhum critério falhou; faltam só verificações impossíveis na sessão, com o motivo, ou itens de outra spec.
+- `bloqueada`: validação ou critério de aceite falhou, ou falta uma decisão do usuário. Fica sem commit, só na árvore de trabalho, e impede as specs que dependem dela. Uma nova execução da spec retoma esse trabalho; o orquestrador tenta uma vez e, se ela continuar bloqueada, guarda o trabalho num stash e segue com as specs independentes.
 
 | Spec | Status | Data | Notas de passagem |
 | --- | --- | --- | --- |
