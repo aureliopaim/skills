@@ -47,7 +47,10 @@ Siga a ordem das tarefas da spec. Quando a área tem testes, escreva o teste ant
 
 ## 6. Validação
 
-Rode o que se aplica às áreas alteradas. Repita até passar só as verificações rápidas e recortadas (build, testes filtrados pelas áreas afetadas). Verificações lentas (suíte completa, ponta a ponta) rodam conforme a regra do projeto e, quando rodam, **uma vez**, no fim, nunca duas ao mesmo tempo no mesmo ambiente; se uma delas falhar, corrija e repita só o recorte que falhou.
+Rode o que se aplica às áreas alteradas:
+
+- **Rápidas e recortadas** (build, testes filtrados pelas áreas afetadas): em toda spec. Repita até passar.
+- **Lentas** (suíte completa, ponta a ponta): só na última spec, a de maior número em "Ordem de execução" do README. Nas demais specs, não rode, mesmo que a spec, o guia do projeto ou a lista de comandos abaixo as cite; registre nas notas de passagem que ficaram para a última spec. Na última, rode cada uma **uma vez**, no fim, depois das rápidas, nunca duas ao mesmo tempo no mesmo ambiente. Se uma falhar, corrija, repita só o recorte que falhou e, no fim, rode a lenta mais uma vez. Se o projeto não tiver suíte completa ou ponta a ponta, a última spec fica com as rápidas e os roteiros dela.
 
 Comandos:
 

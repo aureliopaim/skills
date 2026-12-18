@@ -118,7 +118,7 @@ Crie `<pasta>/PROMPT.md` copiando `templates/PROMPT.md` e substituindo apenas os
 - `{{PASTA}}`: o caminho da pasta da feature a partir da raiz (ex.: `spec/exportacao-pedidos`).
 - `{{GUIAS}}`: os guias do projeto que a execução deve ler (ex.: `AGENTS.md`, `CLAUDE.md`, `api/AGENTS.md`).
 - `{{SENSIVEIS}}`: trechos desta feature que a sessão principal não delega (segurança, isolamento de dados, contratos, estado).
-- `{{VALIDACAO}}`: comandos das áreas envolvidas, da fase 1.
+- `{{VALIDACAO}}`: comandos das áreas envolvidas, da fase 1, separando os rápidos e recortados (build, testes filtrados por área) dos lentos (suíte completa, ponta a ponta), que o `PROMPT.md` só roda na última spec.
 - `{{REGRAS}}`: invariantes do projeto que a feature toca e regras especiais dela (ex.: usar `git mv`, não mexer em tal arquivo). Uma por item; se não houver, remova a linha.
 
 Mantenha `SPEC = 01` na primeira linha. O resto do texto é igual para todas as features: ele serve tanto ao Codex quanto ao Claude Code.
