@@ -96,6 +96,7 @@ Dentro de cada spec:
 - **Desenho** traz o que já está decidido: interfaces, assinaturas, DDL, payloads, nomes. Não escreva o corpo inteiro do código; a sessão de execução faz isso lendo o código real.
 - **Tarefas** `T01, T02…` em ordem tests-first (o teste antes da implementação, quando a área tem testes). Marque `[P]` nas tarefas que podem rodar em paralelo, porque tocam arquivos diferentes e não dependem umas das outras.
 - **Critérios de aceite** em Dado/Quando/Então, cada um com o modo de verificar: comando, teste ou roteiro manual.
+- Validação lenta (suíte completa, ponta a ponta) só aparece nas tarefas, nos critérios e no plano de verificação da **última spec**, mesmo que o guia do projeto a exija em spec que toque código compartilhado. Nas demais, a verificação usa build e testes filtrados (incluindo as classes que exercitam o código compartilhado tocado) e o texto diz que a suíte completa fica para a spec final.
 - Toda spec aponta os FR/NFR que cobre.
 
 ### 6. Analisar
@@ -118,7 +119,8 @@ Crie `<pasta>/PROMPT.md` copiando `templates/PROMPT.md` e substituindo apenas os
 - `{{PASTA}}`: o caminho da pasta da feature a partir da raiz (ex.: `spec/exportacao-pedidos`).
 - `{{GUIAS}}`: os guias do projeto que a execução deve ler (ex.: `AGENTS.md`, `CLAUDE.md`, `api/AGENTS.md`).
 - `{{SENSIVEIS}}`: trechos desta feature que a sessão principal não delega (segurança, isolamento de dados, contratos, estado).
-- `{{VALIDACAO}}`: comandos das áreas envolvidas, da fase 1, separando os rápidos e recortados (build, testes filtrados por área) dos lentos (suíte completa, ponta a ponta), que o `PROMPT.md` só roda na última spec.
+- `{{VALIDACAO}}`: comandos das áreas envolvidas, da fase 1, separando os rápidos e recortados (build, testes filtrados por área) dos lentos (suíte completa, ponta a ponta), que o `PROMPT.md` só roda na última spec. Liste os comandos e cuidados de execução (tempo limite, trava de concorrência), mas não diga em quais specs os lentos rodam nem repita exceções do guia do projeto (ex.: "specs que alteram código compartilhado"): isso contradiz a regra do template, e a execução segue o texto mais específico.
+- Em `{{REGRAS}}`, não remeta à política de testes do guia do projeto quando ela mandar rodar validação lenta fora da última spec; copie só o que não conflita (ex.: trava de concorrência, testes de banco só na sessão principal).
 - `{{REGRAS}}`: invariantes do projeto que a feature toca e regras especiais dela (ex.: usar `git mv`, não mexer em tal arquivo). Uma por item; se não houver, remova a linha.
 
 Mantenha `SPEC = 01` na primeira linha. O resto do texto é igual para todas as features: ele serve tanto ao Codex quanto ao Claude Code.
